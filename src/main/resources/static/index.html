@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Enterprise IT Helpdesk Ticket Management System — Create, track, and resolve IT support tickets efficiently." />
+    <title>IT Helpdesk — Ticket Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-brand">
+            <i data-lucide="headset" class="navbar-icon"></i>
+            <div>
+                <h1>IT Helpdesk</h1>
+                <p class="navbar-subtitle">Ticket Management System</p>
+            </div>
+        </div>
+        <div class="navbar-actions">
+            <button class="btn btn-outline" id="btn-export-csv" title="Export CSV">
+                <i data-lucide="download"></i>
+                <span>Export</span>
+            </button>
+            <button class="btn btn-primary" id="btn-new-ticket">
+                <i data-lucide="plus"></i>
+                <span>New Ticket</span>
+            </button>
+            <button class="btn-icon" id="btn-dark-mode" title="Toggle Dark Mode">
+                <i data-lucide="moon" id="dark-mode-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ========== DASHBOARD STATS ========== -->
+        <section class="dashboard" id="dashboard">
+            <div class="stat-card stat-total" id="stat-total">
+                <div class="stat-icon"><i data-lucide="ticket"></i></div>
+                <div class="stat-info">
+                    <span class="stat-count" id="count-total">0</span>
+                    <span class="stat-label">Total Tickets</span>
+                </div>
+            </div>
+            <div class="stat-card stat-open" id="stat-open">
+                <div class="stat-icon"><i data-lucide="alert-circle"></i></div>
+                <div class="stat-info">
+                    <span class="stat-count" id="count-open">0</span>
+                    <span class="stat-label">Open</span>
+                </div>
+            </div>
+            <div class="stat-card stat-progress" id="stat-progress">
+                <div class="stat-icon"><i data-lucide="clock"></i></div>
+                <div class="stat-info">
+                    <span class="stat-count" id="count-progress">0</span>
+                    <span class="stat-label">In Progress</span>
+                </div>
+            </div>
+            <div class="stat-card stat-resolved" id="stat-resolved">
+                <div class="stat-icon"><i data-lucide="check-circle"></i></div>
+                <div class="stat-info">
+                    <span class="stat-count" id="count-resolved">0</span>
+                    <span class="stat-label">Resolved</span>
+                </div>
+            </div>
+            <div class="stat-card stat-high" id="stat-high">
+                <div class="stat-icon"><i data-lucide="flame"></i></div>
+                <div class="stat-info">
+                    <span class="stat-count" id="count-high">0</span>
+                    <span class="stat-label">High Priority</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SEARCH & FILTER TOOLBAR ========== -->
+        <section class="toolbar" id="toolbar">
+            <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search by ticket ID, title, or description..." />
+            </div>
+            <div class="filter-group">
+                <select id="filter-status" title="Filter by Status">
+                    <option value="">All Status</option>
+                    <option value="OPEN">Open</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="RESOLVED">Resolved</option>
+                </select>
+                <select id="filter-priority" title="Filter by Priority">
+                    <option value="">All Priority</option>
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="HIGH">High</option>
+                </select>
+                <select id="filter-category" title="Filter by Category">
+                    <option value="">All Categories</option>
+                    <option value="HARDWARE">Hardware</option>
+                    <option value="SOFTWARE">Software</option>
+                    <option value="NETWORK">Network</option>
+                    <option value="PRINTER">Printer</option>
+                    <option value="OPERATING_SYSTEM">Operating System</option>
+                    <option value="EMAIL">Email</option>
+                    <option value="SECURITY">Security</option>
+                    <option value="OTHER">Other</option>
+                </select>
+                <select id="filter-sort" title="Sort By">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="priority">By Priority</option>
+                    <option value="status">By Status</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- ========== TICKETS TABLE ========== -->
+        <section class="tickets-section" id="tickets-section">
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading tickets...</p>
+            </div>
+
+            <!-- Tickets Table -->
+            <div class="table-wrapper" id="table-wrapper" style="display:none;">
+                <table id="tickets-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Assigned To</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tickets-body">
+                        <!-- Rows injected by script.js -->
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display:none;">
+                <i data-lucide="inbox" class="empty-icon"></i>
+                <h3>No Tickets Found</h3>
+                <p>No tickets match your current filters. Try adjusting your search or create a new ticket.</p>
+                <button class="btn btn-primary" id="btn-empty-create">
+                    <i data-lucide="plus"></i>
+                    <span>Create New Ticket</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== CREATE / EDIT TICKET MODAL ========== -->
+    <div class="modal-overlay" id="modal-ticket" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-ticket-title">Create New Ticket</h2>
+                <button class="btn-icon modal-close" id="modal-ticket-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="ticket-form" novalidate>
+                <input type="hidden" id="form-ticket-id" />
+                <div class="form-grid">
+                    <div class="form-group form-full">
+                        <label for="form-title">
+                            <i data-lucide="type" class="label-icon"></i> Title <span class="required">*</span>
+                        </label>
+                        <input type="text" id="form-title" placeholder="e.g. Laptop not booting" maxlength="100" />
+                        <span class="form-error" id="error-title"></span>
+                        <span class="char-count" id="count-title">0 / 100</span>
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="form-description">
+                            <i data-lucide="align-left" class="label-icon"></i> Description <span class="required">*</span>
+                        </label>
+                        <textarea id="form-description" rows="4" placeholder="Describe the issue in detail (minimum 10 characters)" maxlength="1000"></textarea>
+                        <span class="form-error" id="error-description"></span>
+                        <span class="char-count" id="count-description">0 / 1000</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-category">
+                            <i data-lucide="folder" class="label-icon"></i> Category <span class="required">*</span>
+                        </label>
+                        <select id="form-category">
+                            <option value="HARDWARE">Hardware</option>
+                            <option value="SOFTWARE">Software</option>
+                            <option value="NETWORK">Network</option>
+                            <option value="PRINTER">Printer</option>
+                            <option value="OPERATING_SYSTEM">Operating System</option>
+                            <option value="EMAIL">Email</option>
+                            <option value="SECURITY">Security</option>
+                            <option value="OTHER" selected>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-priority">
+                            <i data-lucide="flag" class="label-icon"></i> Priority <span class="required">*</span>
+                        </label>
+                        <select id="form-priority">
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="form-engineer">
+                            <i data-lucide="user" class="label-icon"></i> Assigned Engineer
+                        </label>
+                        <input type="text" id="form-engineer" placeholder="e.g. Ravi Kumar" maxlength="50" />
+                        <span class="char-count" id="count-engineer">0 / 50</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" id="btn-form-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-form-submit">
+                        <i data-lucide="save"></i>
+                        <span id="btn-form-submit-text">Create Ticket</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== TICKET DETAILS MODAL ========== -->
+    <div class="modal-overlay" id="modal-details" role="dialog" aria-modal="true">
+        <div class="modal modal-details">
+            <div class="modal-header">
+                <h2 id="details-ticket-number">HD-0001</h2>
+                <button class="btn-icon modal-close" id="modal-details-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="details-body">
+                <div class="details-row">
+                    <span class="details-label">Title</span>
+                    <span class="details-value" id="details-title"></span>
+                </div>
+                <div class="details-row">
+                    <span class="details-label">Description</span>
+                    <span class="details-value details-desc" id="details-description"></span>
+                </div>
+                <div class="details-grid">
+                    <div class="details-cell">
+                        <span class="details-label">Category</span>
+                        <span class="details-value" id="details-category"></span>
+                    </div>
+                    <div class="details-cell">
+                        <span class="details-label">Priority</span>
+                        <span class="details-value" id="details-priority"></span>
+                    </div>
+                    <div class="details-cell">
+                        <span class="details-label">Status</span>
+                        <span class="details-value" id="details-status"></span>
+                    </div>
+                    <div class="details-cell">
+                        <span class="details-label">Assigned Engineer</span>
+                        <span class="details-value" id="details-engineer"></span>
+                    </div>
+                    <div class="details-cell">
+                        <span class="details-label">Created</span>
+                        <span class="details-value" id="details-created"></span>
+                    </div>
+                    <div class="details-cell">
+                        <span class="details-label">Last Updated</span>
+                        <span class="details-value" id="details-updated"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="btn-details-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DELETE CONFIRMATION MODAL ========== -->
+    <div class="modal-overlay" id="modal-delete" role="dialog" aria-modal="true">
+        <div class="modal modal-sm">
+            <div class="modal-header modal-header-danger">
+                <h2><i data-lucide="alert-triangle"></i> Delete Ticket?</h2>
+            </div>
+            <div class="delete-body">
+                <p>Are you sure you want to delete <strong id="delete-ticket-id"></strong>?</p>
+                <p class="text-muted">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="btn-delete-cancel">Cancel</button>
+                <button class="btn btn-danger" id="btn-delete-confirm">
+                    <i data-lucide="trash-2"></i>
+                    <span>Delete</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-author">Developed by <strong>Yuvaraj K</strong></p>
+            <p class="footer-tech">
+                <span class="tech-badge">Java</span>
+                <span class="tech-badge">Spring Boot</span>
+                <span class="tech-badge">Spring MVC</span>
+                <span class="tech-badge">REST API</span>
+                <span class="tech-badge">H2 Database</span>
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JavaScript</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

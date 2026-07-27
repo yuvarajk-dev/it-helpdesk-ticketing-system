@@ -1,0 +1,34 @@
+# Build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.project
+.classpath
+.settings/
+*.swp
+*~
+
+# Compiled files
+*.class
+*.jar
+*.war
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# H2 database files
+*.db
+*.trace.db
+*.lock.db
+
+# Maven wrapper downloaded distribution
+.mvn/wrapper/maven-dist.zip
+.mvn/wrapper/apache-maven-*/
+
+# Logs
+*.log
