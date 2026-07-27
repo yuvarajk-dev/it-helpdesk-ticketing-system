@@ -1,97 +1,255 @@
-# IT Helpdesk Ticketing System
+# 🚀 IT Helpdesk Ticketing System
 
-A simple full-stack IT support ticket management system — built to combine hands-on IT support experience with Java Full Stack Development skills.
+A modern **IT Helpdesk Ticket Management System** built with **Java, Spring Boot, H2 Database, HTML, CSS, and JavaScript**. This project simulates a real-world IT Service Desk where users can create, manage, update, and track support tickets.
 
-## Features
-- Create support tickets with title, description, and priority (Low / Medium / High)
-- View all tickets in a table, filterable by status (Open / In Progress / Resolved)
-- Update ticket status with one click
-- Delete resolved/invalid tickets
-- Data persisted in a SQL database (H2)
-- Type-safe enums for priority and status values
-- Global error handling with structured JSON error responses
+<p align="center">
 
-## Tech Stack
-- **Backend:** Java 25, Spring Boot 4.1.0, Spring Data JPA
-- **Database:** SQL (H2 in-memory database)
-- **Frontend:** HTML, CSS, JavaScript (vanilla, no framework)
+![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.x-success?style=for-the-badge&logo=springboot)
+![H2 Database](https://img.shields.io/badge/H2-Database-blue?style=for-the-badge)
+![HTML](https://img.shields.io/badge/HTML-5-orange?style=for-the-badge&logo=html5)
+![CSS](https://img.shields.io/badge/CSS-3-blue?style=for-the-badge&logo=css3)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?style=for-the-badge&logo=javascript)
 
-## Project Structure
+</p>
+
+---
+
+# 📸 Application Screenshots
+
+## 🏠 Dashboard
+
+Real-time dashboard displaying ticket statistics, search, filters, sorting, and ticket management.
+
+> Replace the image path after uploading screenshots.
+
+```text
+screenshots/dashboard.png
 ```
+
+<img src="screenshots/dashboard.png" width="100%">
+
+---
+
+## 👁 Ticket Details
+
+View complete ticket information including category, priority, assigned engineer, and timestamps.
+
+<img src="screenshots/ticket-details.png" width="90%">
+
+---
+
+## ➕ Create Ticket
+
+Create new support tickets with validation.
+
+<img src="screenshots/create-ticket.png" width="75%">
+
+---
+
+## ✏ Edit Ticket
+
+Modify ticket details, category, priority, and assigned engineer.
+
+<img src="screenshots/edit-ticket.png" width="75%">
+
+---
+
+## 🗑 Delete Ticket
+
+Confirmation dialog before permanently deleting a ticket.
+
+<img src="screenshots/delete-ticket.png" width="60%">
+
+---
+
+## 📄 Export Tickets
+
+Export all tickets to CSV format.
+
+<img src="screenshots/export-csv.png" width="100%">
+
+---
+
+# ✨ Features
+
+- 🎫 Create support tickets
+- 📋 View all tickets
+- 🔍 Search tickets instantly
+- 🎯 Filter by Status, Priority & Category
+- 📊 Dashboard analytics
+- ✏ Edit existing tickets
+- 👁 View ticket details
+- 🔄 Update ticket status
+- 🗑 Delete tickets
+- 📤 Export tickets to CSV
+- 🌙 Modern Dark UI
+- 📱 Responsive Design
+- ⚡ Fast REST API
+- ✅ Form Validation
+- 🚨 Global Exception Handling
+
+---
+
+# 🛠 Tech Stack
+
+### Backend
+- Java 25
+- Spring Boot
+- Spring MVC
+- Spring Data JPA
+
+### Database
+- H2 Database
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Build Tool
+- Maven
+
+---
+
+# 📂 Project Structure
+
+```text
 it-helpdesk-ticketing-system/
-├── .gitignore
-├── .mvn/wrapper/maven-wrapper.properties
-├── src/main/java/com/yuvarajk/helpdesk/
-│   ├── HelpdeskApplication.java          # Spring Boot entry point
-│   ├── controller/
-│   │   └── TicketController.java         # REST API endpoints
-│   ├── dto/
-│   │   └── StatusUpdateRequest.java      # Typed request body
-│   ├── exception/
-│   │   └── GlobalExceptionHandler.java   # Clean JSON error responses
-│   ├── model/
-│   │   ├── Priority.java                 # Enum: LOW, MEDIUM, HIGH
-│   │   ├── Ticket.java                   # Ticket entity (SQL table mapping)
-│   │   └── TicketStatus.java             # Enum: OPEN, IN_PROGRESS, RESOLVED
-│   ├── repository/
-│   │   └── TicketRepository.java         # Spring Data JPA repository
-│   └── service/
-│       └── TicketService.java            # Business logic layer
-├── src/main/resources/
-│   ├── application.yml                   # H2 database & server config
-│   └── static/                           # Frontend (HTML/CSS/JS)
-│       ├── index.html
-│       ├── style.css
-│       └── script.js
-├── mvnw / mvnw.cmd                       # Maven Wrapper (auto-downloads Maven)
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   ├── controller/
+│   │   │   ├── dto/
+│   │   │   ├── exception/
+│   │   │   ├── model/
+│   │   │   ├── repository/
+│   │   │   └── service/
+│   │   └── resources/
+│   │       ├── static/
+│   │       ├── application.yml
+│   │       └── data.sql
+│
+├── screenshots/
 ├── pom.xml
+├── mvnw
+├── mvnw.cmd
 └── README.md
 ```
 
-## How to Run
-1. Make sure you have **Java 25+** installed.
-2. Clone the repo:
-   ```
-   git clone https://github.com/yuvarajk-dev/it-helpdesk-ticketing-system.git
-   cd it-helpdesk-ticketing-system
-   ```
-3. Run the app (Maven is downloaded automatically via the wrapper):
-   ```
-   .\mvnw.cmd spring-boot:run
-   ```
-   On macOS/Linux:
-   ```
-   ./mvnw spring-boot:run
-   ```
-4. Open your browser at **http://localhost:8080**
-5. (Optional) View the SQL database directly at **http://localhost:8080/h2-console**
-   - JDBC URL: `jdbc:h2:mem:helpdeskdb`
-   - Username: `sa` | Password: *(leave blank)*
+---
 
-## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/tickets` | Get all tickets (optional `?status=OPEN`) |
-| GET | `/api/tickets/{id}` | Get a single ticket |
-| POST | `/api/tickets` | Create a new ticket |
-| PATCH | `/api/tickets/{id}/status` | Update ticket status |
-| PUT | `/api/tickets/{id}` | Update full ticket |
-| DELETE | `/api/tickets/{id}` | Delete a ticket |
+# ▶️ Getting Started
 
-## Architecture
-This project follows a clean **layered architecture**:
+## Clone Repository
 
-| Layer | Responsibility |
-|-------|----------------|
-| **Controller** | HTTP request/response handling |
-| **Service** | Business logic and orchestration |
-| **Repository** | Database access (Spring Data JPA) |
-| **Model** | Entity definitions and enums |
-| **DTO** | Request/response data transfer objects |
-| **Exception** | Global error handling |
+```bash
+git clone https://github.com/yuvarajk-dev/it-helpdesk-ticketing-system.git
+cd it-helpdesk-ticketing-system
+```
 
-## Why I Built This
-Combining real-world IT support experience (ticket handling, incident documentation, bug reporting) with Java Full Stack Development training (Spring Boot, SQL, HTML/CSS/JS) into one practical project.
+## Run Application
+
+Windows
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+Linux / macOS
+
+```bash
+./mvnw spring-boot:run
+```
+
+Open
+
+```
+http://localhost:8080
+```
 
 ---
-Built by **Yuvaraj K**
+
+# 💾 Database
+
+H2 Console
+
+```
+http://localhost:8080/h2-console
+```
+
+**JDBC URL**
+
+```
+jdbc:h2:mem:helpdeskdb
+```
+
+**Username**
+
+```
+sa
+```
+
+**Password**
+
+```
+(Leave Blank)
+```
+
+---
+
+# 🔌 REST API
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/tickets` | Get all tickets |
+| GET | `/api/tickets/{id}` | Get ticket by ID |
+| POST | `/api/tickets` | Create ticket |
+| PUT | `/api/tickets/{id}` | Update ticket |
+| PATCH | `/api/tickets/{id}/status` | Update status |
+| DELETE | `/api/tickets/{id}` | Delete ticket |
+
+---
+
+# 🏗 Architecture
+
+This project follows a clean layered architecture.
+
+- Controller Layer
+- Service Layer
+- Repository Layer
+- Model Layer
+- DTO Layer
+- Exception Handling
+
+---
+
+# 🎯 Why This Project?
+
+This application was developed to combine **real-world IT Support workflows** with **Java Full Stack Development**, demonstrating practical skills in:
+
+- Incident Management
+- Ticket Tracking
+- REST API Development
+- Database Design
+- MVC Architecture
+- CRUD Operations
+- Spring Boot Development
+- Frontend Integration
+
+---
+
+# 👨‍💻 Developer
+
+**Yuvaraj K**
+
+📧 Email: **contact.yuvarajk@gmail.com**
+
+🔗 GitHub: https://github.com/yuvarajk-dev
+
+🔗 LinkedIn: https://linkedin.com/in/contact-yuvarajk
+
+---
+
+⭐ If you found this project useful, consider giving it a **Star** on GitHub!
